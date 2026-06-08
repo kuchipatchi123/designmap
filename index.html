@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>디자이너 취업 나침반</title>
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --primary: #1a1a1a;
+      --secondary: #6b6b6b;
+      --accent: #3d7fff;
+      --accent-light: #e8f0ff;
+      --border: #e5e5e5;
+      --tag-it: #dbeafe;
+      --tag-it-text: #1d4ed8;
+      --tag-culture: #fce7f3;
+      --tag-culture-text: #be185d;
+      --tag-startup: #dcfce7;
+      --tag-startup-text: #15803d;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ─── Layout ─── */
+    .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+    .header {
+      background: var(--surface);
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+    .header p { font-size: 13px; color: var(--secondary); margin-top: 2px; }
+
+    .tab-bar {
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 69px; z-index: 99;
+    }
+    .tab-btn {
+      flex: 1; padding: 14px 4px; font-size: 13px; font-weight: 600;
+      color: var(--secondary); background: none; border: none; cursor: pointer;
+      border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
+      letter-spacing: -0.2px;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .page { display: none; padding: 24px 20px 100px; }
+    .page.active { display: block; }
+
+    /* ─── Common Components ─── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .card-sm { padding: 16px; }
+    .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--secondary); margin-bottom: 8px;
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 20px; letter-spacing: 0.2px;
+    }
+    .tag-it { background: var(--tag-it); color: var(--tag-it-text); }
+    .tag-culture { background: var(--tag-culture); color: var(--tag-culture-text); }
+    .tag-startup { background: var(--tag-startup); color: var(--tag-startup-text); }
+
+    .section-title {
+      font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+      margin-bottom: 6px; line-height: 1.3;
+    }
+    .section-sub {
+      font-size: 14px; color: var(--secondary); margin-bottom: 20px; line-height: 1.5;
+    }
+    .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+    /* ─── Quiz ─── */
+    #quiz-wrap { }
+    .quiz-header { margin-bottom: 28px; }
+    .quiz-step {
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      margin-bottom: 10px; letter-spacing: 0.3px;
+    }
+    .quiz-q {
+      font-size: 20px; font-weight: 800; line-height: 1.4;
+      letter-spacing: -0.5px; margin-bottom: 6px;
+    }
+    .quiz-desc { font-size: 14px; color: var(--secondary); line-height: 1.5; }
+    .progress-bar {
+      height: 4px; background: var(--border); border-radius: 4px; margin-bottom: 28px;
+    }
+    .progress-fill {
+      height: 100%; background: var(--accent); border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+    .choice-btn {
+      display: flex; align-items: center; gap: 14px;
+      width: 100%; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      text-align: left;
+    }
+    .choice-btn:active { background: var(--accent-light); border-color: var(--accent); }
+    .choice-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .choice-text { }
+    .choice-main { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+    .choice-sub { font-size: 12px; color: var(--secondary); margin-top: 2px; line-height: 1.4; }
+
+    /* ─── Result ─── */
+    #result-wrap { display: none; }
+    .result-hero {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 28px 24px; margin-bottom: 12px; text-align: center;
+    }
+    .result-emoji { font-size: 56px; margin-bottom: 12px; }
+    .result-type { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .result-name { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .result-tagline {
+      font-size: 14px; color: var(--secondary); line-height: 1.6;
+      padding: 0 8px;
+    }
+    .score-bars { margin-top: 20px; }
+    .score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .score-label { font-size: 12px; font-weight: 600; width: 70px; text-align: right; flex-shrink: 0; color: var(--secondary); }
+    .score-track { flex: 1; height: 8px; background: var(--bg); border-radius: 8px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 8px; transition: width 0.8s ease 0.2s; }
+    .score-fill-it { background: #3b82f6; }
+    .score-fill-culture { background: #ec4899; }
+    .score-fill-startup { background: #22c55e; }
+    .score-num { font-size: 12px; font-weight: 700; width: 28px; color: var(--primary); }
+
+    .result-insight { }
+    .insight-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .insight-item:last-child { border-bottom: none; }
+    .insight-dot {
+      width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0;
+    }
+    .insight-text { font-size: 14px; line-height: 1.6; color: var(--primary); }
+
+    .retry-btn {
+      width: 100%; padding: 16px; background: var(--bg); border: none;
+      border-radius: var(--radius); font-size: 15px; font-weight: 700;
+      color: var(--secondary); cursor: pointer; margin-top: 8px;
+      transition: background 0.15s;
+    }
+    .retry-btn:active { background: var(--border); }
+
+    /* ─── Guide Tab ─── */
+    .compare-card {
+      background: var(--surface); border-radius: var(--radius);
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .compare-head {
+      display: flex; align-items: center; gap: 10px; padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-head-emoji { font-size: 24px; }
+    .compare-head-info { }
+    .compare-head-name { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .compare-head-role { font-size: 12px; color: var(--secondary); margin-top: 1px; }
+    .salary-badge {
+      margin-left: auto; font-size: 13px; font-weight: 800;
+      background: var(--bg); padding: 6px 12px; border-radius: 20px; white-space: nowrap;
+    }
+    .compare-body { padding: 0 20px; }
+    .compare-row {
+      display: flex; gap: 10px; padding: 13px 0;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-key {
+      font-size: 11px; font-weight: 700; color: var(--secondary);
+      width: 70px; flex-shrink: 0; padding-top: 2px;
+      letter-spacing: -0.1px; line-height: 1.4;
+    }
+    .compare-val { font-size: 13px; line-height: 1.5; letter-spacing: -0.1px; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 20px; margin-right: 4px; margin-bottom: 4px;
+    }
+    .pill-green { background: #dcfce7; color: #15803d; }
+    .pill-blue { background: #dbeafe; color: #1d4ed8; }
+    .pill-red { background: #fee2e2; color: #dc2626; }
+    .pill-yellow { background: #fef9c3; color: #854d0e; }
+
+    .overview-table {
+      background: var(--surface); border-radius: var(--radius);
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .ov-row {
+      display: grid; grid-template-columns: 80px 1fr 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .ov-row:last-child { border-bottom: none; }
+    .ov-cell {
+      padding: 12px 10px; font-size: 11px; line-height: 1.4;
+      border-right: 1px solid var(--border);
+    }
+    .ov-cell:last-child { border-right: none; }
+    .ov-head { background: var(--bg); font-weight: 700; font-size: 10px; color: var(--secondary); }
+    .ov-key { font-weight: 700; font-size: 10px; color: var(--secondary); background: var(--bg); }
+
+    /* ─── Detail Sub-tabs ─── */
+    .detail-subtab-bar {
+      display: flex; gap: 8px; margin-bottom: 20px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .detail-subtab-bar::-webkit-scrollbar { display: none; }
+    .detail-subtab-btn {
+      flex-shrink: 0; padding: 9px 16px; font-size: 13px; font-weight: 700;
+      border-radius: 20px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--secondary);
+      cursor: pointer; transition: all 0.18s; white-space: nowrap;
+    }
+    .detail-subtab-btn.active-it   { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    .detail-subtab-btn.active-culture { background: #fce7f3; color: #be185d; border-color: #f9a8d4; }
+    .detail-subtab-btn.active-startup { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .detail-panel { display: none; }
+    .detail-panel.active { display: block; }
+
+    /* ─── Detail Tab ─── */
+    .detail-company { margin-bottom: 32px; }
+    .insight-card {
+      background: var(--primary); color: white;
+      border-radius: var(--radius); padding: 22px 20px; margin-bottom: 12px;
+    }
+    .insight-card-it { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+    .insight-card-culture { background: linear-gradient(135deg, #831843, #ec4899); }
+    .insight-card-startup { background: linear-gradient(135deg, #14532d, #22c55e); }
+    .ic-label { font-size: 11px; font-weight: 700; opacity: 0.7; margin-bottom: 12px; letter-spacing: 0.5px; }
+    .ic-title { font-size: 19px; font-weight: 900; line-height: 1.3; margin-bottom: 14px; letter-spacing: -0.5px; }
+    .ic-points { list-style: none; }
+    .ic-points li {
+      font-size: 13px; line-height: 1.6; opacity: 0.9; padding: 6px 0 6px 20px;
+      border-top: 1px solid rgba(255,255,255,0.15); position: relative;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .ic-points li:first-child { border-top: none; }
+    .ic-points li::before { content: '→'; opacity: 0.6; position: absolute; left: 0; top: 6px; }
+
+    .detail-section {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 12px;
+    }
+    .ds-title {
+      font-size: 14px; font-weight: 800; margin-bottom: 14px;
+      letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px;
+    }
+    .ds-content { font-size: 14px; line-height: 1.7; color: var(--primary); }
+    .ds-content p { margin-bottom: 10px; }
+    .ds-content p:last-child { margin-bottom: 0; }
+
+    .pro-con {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;
+    }
+    .pro-box, .con-box {
+      border-radius: var(--radius-sm); padding: 14px;
+    }
+    .pro-box { background: #f0fdf4; }
+    .con-box { background: #fff1f2; }
+    .pc-label { font-size: 10px; font-weight: 800; margin-bottom: 8px; letter-spacing: 0.3px; }
+    .pro-box .pc-label { color: #15803d; }
+    .con-box .pc-label { color: #dc2626; }
+    .pc-item { font-size: 12px; line-height: 1.5; margin-bottom: 6px; }
+    .pc-item:last-child { margin-bottom: 0; }
+
+    .keyword-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .keyword {
+      font-size: 12px; font-weight: 600; padding: 6px 12px;
+      border-radius: 20px; background: var(--bg); color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    /* ─── Floating CTA (tab nav already fixed) ─── */
+    .bottom-safe { height: env(safe-area-inset-bottom, 0); }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Header -->
+  <header class="header">
+    <h1>디자이너 취업 나침반</h1>
+    <p>실무진 인터뷰 기반 · 디자인 전공자를 위한</p>
+  </header>
+
+  <!-- Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="quiz">진단</button>
+    <button class="tab-btn" data-tab="guide">비교 가이드</button>
+    <button class="tab-btn" data-tab="detail">상세 공략</button>
+  </nav>
+
+  <!-- ══════════════════════════════
+       TAB 1: 진단
+  ══════════════════════════════ -->
+  <section id="tab-quiz" class="page active">
+
+    <!-- Quiz -->
+    <div id="quiz-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress" style="width:10%"></div>
+      </div>
+
+      <div class="quiz-header">
+        <div class="quiz-step" id="step-label">질문 1 / 5</div>
+        <div class="quiz-q" id="quiz-question"></div>
+        <div class="quiz-desc" id="quiz-desc"></div>
+      </div>
+
+      <div id="choices"></div>
+    </div>
+
+    <!-- Result (hidden initially) -->
+    <div id="result-wrap">
+      <div class="result-hero">
+        <div class="result-emoji" id="r-emoji"></div>
+        <div class="result-type" id="r-type"></div>
+        <div class="result-name" id="r-name"></div>
+        <div class="result-tagline" id="r-tagline"></div>
+        <div class="score-bars" id="r-scores"></div>
+      </div>
+
+      <div class="card card-sm">
+        <div class="label">당신에게 딱 맞는 이유</div>
+        <div class="result-insight" id="r-insights"></div>
+      </div>
+
+      <div class="card card-sm" id="r-watch-card">
+        <div class="label">이것만은 주의하세요</div>
+        <div class="result-insight" id="r-watch"></div>
+      </div>
+
+      <button class="retry-btn" onclick="resetQuiz()">다시 테스트하기</button>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       TAB 2: 비교 가이드
+  ══════════════════════════════ -->
+  <section id="tab-guide" class="page">
+
+    <div class="section-title">3대 기업군 비교</div>
+    <div class="section-sub">실무진 인터뷰에서 추출한 핵심 데이터</div>
+
+    <!-- IT 대기업 -->
+    <div class="compare-card">
+      <div class="compare-head">
+        <div class="compare-head-emoji">🏢</div>
+        <div class="compare-head-info">
+          <div class="compare-head-name">IT·제조 대기업</div>
+          <div class="compare-head-role">삼성 등 · Specialist</div>
+        </div>
+        <div class="salary-badge">최대 8,000만</div>
+      </div>
+      <div class="compare-body">
+        <div class="compare-row">
+          <div class="compare-key">핵심 채용 기준</div>
+          <div class="compare-val">
+            <span class="pill pill-blue">중고신입 우대</span><span class="pill pill-blue">디자인멤버십</span><span class="pill pill-blue">영어 회화 AL</span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">선호 포트폴리오</div>
+          <div class="compare-val">격식·규칙에 맞춘 완성도 높은 비주얼 브랜딩. 심미적 완성도가 압도적이어야 함.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">문제 해결 방식</div>
+          <div class="compare-val">임원(클라이언트)의 니즈와 사내 정치적 맥락 파악 → 통과 확률 극대화</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">치명적 리스크</div>
+          <div class="compare-val">
+            <span class="pill pill-red">고과 가로채기</span><span class="pill pill-red">강제 발령</span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">롱런 성향</div>
+          <div class="compare-val">눈치 빠르고 정치력 있는 유형. 안정적 생활과 자본 보상을 우선시하는 사람.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 문화콘텐츠 대기업 -->
+    <div class="compare-card">
+      <div class="compare-head">
+        <div class="compare-head-emoji">🎬</div>
+        <div class="compare-head-info">
+          <div class="compare-head-name">문화콘텐츠 대기업</div>
+          <div class="compare-head-role">CJ·CGV 등 · Coordinator</div>
+        </div>
+        <div class="salary-badge">4,000만 초중반</div>
+      </div>
+      <div class="compare-body">
+        <div class="compare-row">
+          <div class="compare-key">핵심 채용 기준</div>
+          <div class="compare-val">
+            <span class="pill pill-yellow">협업 경험</span><span class="pill pill-yellow">직무 이해도</span><span class="pill pill-yellow">논리적 전달력</span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">선호 포트폴리오</div>
+          <div class="compare-val">기획 의도·사고 과정·문제 해결 경로가 보이는 구성. 결과물보다 과정 설명이 핵심.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">문제 해결 방식</div>
+          <div class="compare-val">다양한 유관 부서·외부 파트너와의 조율·소통 → 합의 기반 결과물 도출</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">치명적 리스크</div>
+          <div class="compare-val">
+            <span class="pill pill-red">느린 의사결정</span><span class="pill pill-red">잦은 방향 전환</span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">롱런 성향</div>
+          <div class="compare-val">돌발 상황에 유연하고, 타인의 의견을 빠르게 수용해 개선하는 페이스 조절형.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 스타트업 -->
+    <div class="compare-card">
+      <div class="compare-head">
+        <div class="compare-head-emoji">🚀</div>
+        <div class="compare-head-info">
+          <div class="compare-head-name">플랫폼 스타트업</div>
+          <div class="compare-head-role">오늘의집 등 · Generalist</div>
+        </div>
+        <div class="salary-badge">4,000만 내외</div>
+      </div>
+      <div class="compare-body">
+        <div class="compare-row">
+          <div class="compare-key">핵심 채용 기준</div>
+          <div class="compare-val">
+            <span class="pill pill-green">실서비스 론칭</span><span class="pill pill-green">유저 획득 경험</span><span class="pill pill-green">이터레이션</span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">선호 포트폴리오</div>
+          <div class="compare-val">실패에서 얻은 레슨런·회고 기록, 반복 개선 과정. 취업용 작업물은 감점.</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">문제 해결 방식</div>
+          <div class="compare-val">비판적 사고로 유저 문제 정의 → 가설 검증 → 데이터 기반 개선 반복</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">치명적 리스크</div>
+          <div class="compare-val">
+            <span class="pill pill-red">우유부단한 리더</span><span class="pill pill-red">인적 갈등</span>
+          </div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-key">롱런 성향</div>
+          <div class="compare-val">극도로 적극적이고 질문을 두려워하지 않는 외향형. 논리력이 무기인 사람.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 한눈에 초봉 비교 -->
+    <div class="card" style="padding:20px;">
+      <div class="label">초봉 비교 (신입 기준)</div>
+      <div style="margin-top:12px;">
+        <div class="score-row">
+          <div class="score-label">IT 대기업</div>
+          <div class="score-track"><div class="score-fill score-fill-it" style="width:100%"></div></div>
+          <div class="score-num" style="width:80px;font-size:11px;">최대 8,000만</div>
+        </div>
+        <div class="score-row">
+          <div class="score-label">문화콘텐츠</div>
+          <div class="score-track"><div class="score-fill score-fill-culture" style="width:55%"></div></div>
+          <div class="score-num" style="width:80px;font-size:11px;">4,000만 초반</div>
+        </div>
+        <div class="score-row">
+          <div class="score-label">스타트업</div>
+          <div class="score-track"><div class="score-fill score-fill-startup" style="width:50%"></div></div>
+          <div class="score-num" style="width:80px;font-size:11px;">4,000만 내외</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--secondary);line-height:1.6;">
+        💡 연봉 차이보다 '어떤 커리어 자산을 쌓는가'가 장기적으로 더 중요합니다.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       TAB 3: 상세 공략
+  ══════════════════════════════ -->
+  <section id="tab-detail" class="page">
+
+    <div class="section-title">기업군별 상세 공략</div>
+    <div class="section-sub">실무진 인터뷰에서 꺼낸 진짜 이야기</div>
+
+    <!-- 기업군 서브탭 -->
+    <div class="detail-subtab-bar">
+      <button class="detail-subtab-btn active-it" data-panel="it" onclick="switchDetailTab(this,'it')">🏢 IT 대기업</button>
+      <button class="detail-subtab-btn" data-panel="culture" onclick="switchDetailTab(this,'culture')">🎬 문화콘텐츠</button>
+      <button class="detail-subtab-btn" data-panel="startup" onclick="switchDetailTab(this,'startup')">🚀 스타트업</button>
+    </div>
+
+    <!-- 패널: IT 대기업 -->
+    <div class="detail-panel active" id="panel-it">
+      <div class="insight-card insight-card-it">
+        <div class="ic-label">🏢 IT·제조 대기업 · 삼성</div>
+        <div class="ic-title">"임원을 설득하는 것이<br>곧 내 업무다"</div>
+        <ul class="ic-points">
+          <li>업무의 70%가 보고서. 사용자가 아닌 <strong>임원이 클라이언트</strong></li>
+          <li>SDM(삼성디자인멤버십)·에이전시 출신이 합격률 압도적으로 높음</li>
+          <li>초봉 최대 8,000만 원 — 국내 최고 수준의 자본 보상</li>
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">📋 핵심 역량 &amp; 살아남는 방법</div>
+        <div class="ds-content">
+          <p>삼성에서 디자이너의 실제 업무 비중은 <strong>보고서 작성과 내부 커뮤니케이션이 70% 이상</strong>입니다. 여기서 클라이언트는 '사용자'가 아닌 '임원'입니다. 임원의 니즈, 정치적 배경, 현재 상황을 빠르게 파악해 디자인 통과 확률을 높이는 것이 실무의 본질입니다.</p>
+          <p>격식과 규칙에 맞춘 '있어 보이는 브랜딩(비주얼)' 능력이 압도적으로 뛰어나면 고속 승진이 가능합니다. 대기업에서 만드는 사람으로서의 독보적 가치를 만들어낼 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">🎯 채용 치트키</div>
+        <div class="keyword-row">
+          <span class="keyword">삼성디자인멤버십(SDM)</span>
+          <span class="keyword">에이전시 출신 중고신입</span>
+          <span class="keyword">영어 회화 AL 이상</span>
+          <span class="keyword">완성도 높은 브랜딩 포폴</span>
+        </div>
+        <div style="margin-top:14px;font-size:13px;line-height:1.6;color:var(--secondary);">
+          스펙을 뚫는 천재적 작업물로 합격하는 케이스는 극히 드뭅니다. 경로(SDM, 에이전시)가 먼저입니다.
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">⚖️ 장단점 한눈에 보기</div>
+        <div class="pro-con">
+          <div class="pro-box">
+            <div class="pc-label">PROS</div>
+            <div class="pc-item">✓ 최고 수준 연봉</div>
+            <div class="pc-item">✓ 대형 스케일 프로젝트</div>
+            <div class="pc-item">✓ 안정적 고용</div>
+            <div class="pc-item">✓ 브랜드 파워</div>
+          </div>
+          <div class="con-box">
+            <div class="pc-label">CONS</div>
+            <div class="pc-item">✗ 고과 가로채기</div>
+            <div class="pc-item">✗ 강제 부서/지역 발령</div>
+            <div class="pc-item">✗ 주도성 박탈</div>
+            <div class="pc-item">✗ 디자이너 정체성↓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">❌ 이런 분은 나가게 됩니다</div>
+        <div class="ds-content">
+          <p>내 디자인으로 사용자를 감동시키고 싶은 <strong>커리어 야망형</strong>은 충족이 되지 않아 이직합니다. 나를 '개인'이 아닌 거대 조직의 '나사'로 취급하는 구조를 견디지 못하면 힘듭니다.</p>
+          <p>실제 케이스: 4년 차 유능한 디자이너를 연고 없는 지역(수원 등)으로 보내, 디자인이 아닌 잡무를 배정해 스스로 나가게 만드는 구조적 감축이 존재합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 패널: 문화콘텐츠 대기업 -->
+    <div class="detail-panel" id="panel-culture">
+      <div class="insight-card insight-card-culture">
+        <div class="ic-label">🎬 문화콘텐츠 대기업 · CJ/CGV</div>
+        <div class="ic-title">"과정을 보여줄 수 있는<br>디자이너를 원한다"</div>
+        <ul class="ic-points">
+          <li>결과물보다 <strong>기획 의도·사고 과정·문제 해결 경로</strong>를 보는 포트폴리오 심사</li>
+          <li>학벌·어학 상향 평준화 → 태도와 성장 가능성이 차별화 포인트</li>
+          <li>다양한 부서·외부 파트너와 협업하는 Coordinator 역할</li>
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">📋 핵심 역량 &amp; 살아남는 방법</div>
+        <div class="ds-content">
+          <p>콘텐츠 산업은 결과물만큼 <strong>과정에서의 협업 비중</strong>이 큽니다. 다양한 부서, 관계사, 대행사, 마케터와 함께 일하기 때문에 자신의 생각을 논리적으로 전달하고, 타인의 의견을 빠르게 수용·개선하는 능력이 핵심입니다.</p>
+          <p>프로젝트마다 업무 강도와 일정이 크게 달라지므로, 자신만의 페이스를 유지하며 꾸준히 일할 수 있는 사람이 장기적으로 살아남습니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">🎯 포트폴리오 핵심</div>
+        <div style="font-size:13px;line-height:1.7;color:var(--primary);">
+          <p style="margin-bottom:10px;">기획자 관점에서 "당장 같이 일하고 싶다"는 포트폴리오의 조건:</p>
+          <div style="background:var(--bg);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;">
+            <strong>①</strong> 어떤 문제를 발견했는가<br>
+            <strong>②</strong> 어떤 의도로 디자인했는가<br>
+            <strong>③</strong> 과정에서 어떤 고민과 해결책을 썼는가<br>
+            <br>
+            <span style="color:var(--secondary);">작업물만 나열된 포트폴리오는 감점 요소입니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">⚖️ 장단점 한눈에 보기</div>
+        <div class="pro-con">
+          <div class="pro-box">
+            <div class="pc-label">PROS</div>
+            <div class="pc-item">✓ 넓은 협업 스펙트럼</div>
+            <div class="pc-item">✓ 프로젝트 운영 역량</div>
+            <div class="pc-item">✓ 콘텐츠 업계 경험</div>
+            <div class="pc-item">✓ 성장 가능성 중시</div>
+          </div>
+          <div class="con-box">
+            <div class="pc-label">CONS</div>
+            <div class="pc-item">✗ 느린 의사결정</div>
+            <div class="pc-item">✗ 잦은 방향 전환</div>
+            <div class="pc-item">✗ 외풍에 취약한 구조</div>
+            <div class="pc-item">✗ 초봉 상대적으로 낮음</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">❌ 이런 분은 나가게 됩니다</div>
+        <div class="ds-content">
+          <p>개인 작업을 선호하고 협업 과정의 <strong>조율을 힘들어하는 독고다이형</strong>은 적응이 매우 어렵습니다. 콘텐츠 산업은 혼자 일하는 환경이 아닙니다.</p>
+          <p>돌발적인 상황에서 스트레스 관리가 안 되거나, 경영진 의사결정에 따른 갑작스러운 업무 변경을 견디지 못하면 오래 버티기 힘듭니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 패널: 스타트업 -->
+    <div class="detail-panel" id="panel-startup">
+      <div class="insight-card insight-card-startup">
+        <div class="ic-label">🚀 플랫폼 스타트업 · 오늘의집</div>
+        <div class="ic-title">"진짜 굴려본 경험만<br>인정받는다"</div>
+        <ul class="ic-points">
+          <li>실제 서비스 론칭 + 유저 획득 + 이터레이션 경험 <strong>필수 (없으면 불합격)</strong></li>
+          <li>성공/실패 여부보다 <strong>레슨런(회고 기록)</strong>을 더 중요하게 봄</li>
+          <li>대기업이 '눈치'라면 스타트업은 철저한 '논리력'이 생존 도구</li>
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">📋 핵심 역량 &amp; 살아남는 방법</div>
+        <div class="ds-content">
+          <p>스타트업에서 가장 중요한 역량은 <strong>비판적 사고를 통한 문제 정의 능력</strong>입니다. 프로젝트의 목적과 현재 상태를 점검·진단하고, 핵심 문제를 스스로 정의할 수 있어야 합니다. UI 비주얼 실력은 '기본'으로 장착되어 있어야 합니다.</p>
+          <p>아무도 업무를 친절히 알려주지 않습니다. 내게 필요한 게 뭔지 스스로 진단하고, 먼저 질문하고, 도움을 적극적으로 요청해야 살아남을 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">🎯 면접관이 원하는 포트폴리오</div>
+        <div style="background:var(--bg);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;">
+          <strong>필수 항목:</strong><br>
+          창업, 동아리 등에서 실제 서비스를 런칭해<br>
+          유저를 모으고 이터레이션을 돌려본 경험<br><br>
+          <strong>가장 중요한 것:</strong><br>
+          실패했더라도 무엇을 배웠는지<br>꼼꼼하게 회고한 기록 (레슨런)<br><br>
+          <span style="color:#dc2626;font-weight:700;">❌ 취업용으로 만든 포트폴리오는 감점</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">⚖️ 장단점 한눈에 보기</div>
+        <div class="pro-con">
+          <div class="pro-box">
+            <div class="pc-label">PROS</div>
+            <div class="pc-item">✓ 프로젝트 리딩 경험</div>
+            <div class="pc-item">✓ 포폴 외부 공개 자유</div>
+            <div class="pc-item">✓ 빠른 성장·커리어 자산</div>
+            <div class="pc-item">✓ 제너럴리스트 역량</div>
+          </div>
+          <div class="con-box">
+            <div class="pc-label">CONS</div>
+            <div class="pc-item">✗ 낮은 초봉</div>
+            <div class="pc-item">✗ 리더 의존도 높음</div>
+            <div class="pc-item">✗ 인적 갈등 리스크</div>
+            <div class="pc-item">✗ 고용 안정성↓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <div class="ds-title">❌ 이런 분은 나가게 됩니다</div>
+        <div class="ds-content">
+          <p><strong>소극적 성향</strong>: 질문하지 못하고 가만히 있으면 도태됩니다. 스타트업에서 기다리는 것은 곧 퇴출입니다.</p>
+          <p><strong>과도한 인정 욕구형</strong>: "잘하는 것처럼 보여야 한다"는 압박감으로 실무진의 피드백을 경청하지 못하고 이미지 관리에만 집중하다 탈락하는 케이스가 많습니다.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- /.app-shell -->
+
+<script>
+// ════════════════════════════════
+// Quiz Engine
+// ════════════════════════════════
+const questions = [
+  {
+    q: "작업물을 발표했을 때,\n가장 뿌듯했던 순간은?",
+    desc: "수업 발표, 크리틱, 공모전 등을 떠올려보세요.",
+    choices: [
+      { icon: "✨", main: "\"완성도 높다\"는 말을 들었을 때", sub: "공들인 비주얼이 인정받는 순간이 최고", score: [3, 0, 0] },
+      { icon: "🤝", main: "다 같이 만든 결과물이 잘 나왔다는 걸 느낄 때", sub: "팀으로 함께 해낸 성취감이 최고", score: [0, 3, 0] },
+      { icon: "🔥", main: "내가 정의한 문제를 내 방식으로 풀었다고 느낄 때", sub: "내 논리가 결과로 증명된 순간이 최고", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "팀 프로젝트에서 의견이\n엇갈렸을 때, 나는 보통 이렇게 한다.",
+    desc: "학교 수업이나 동아리 팀 프로젝트를 떠올려보세요.",
+    choices: [
+      { icon: "🧭", main: "분위기를 파악하며 다수가 원하는 방향으로 맞춘다", sub: "갈등보다 팀 화합을 우선하는 편", score: [3, 1, 0] },
+      { icon: "💬", main: "각자 의견을 충분히 말하게 한 뒤 합의점을 찾는다", sub: "모두가 납득할 수 있도록 조율하는 편", score: [0, 3, 0] },
+      { icon: "📢", main: "내 의견이 맞다고 생각하면 근거를 들어 끝까지 설득한다", sub: "논리가 있으면 밀고 나가는 편", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "졸업 후 3년 차,\n내가 원하는 모습에 가장 가까운 것은?",
+    desc: "솔직하게 내 욕심을 들여다보세요.",
+    choices: [
+      { icon: "💰", main: "이름 있는 회사에서 안정적으로 높은 연봉을 받는다", sub: "확실한 보상과 안정적인 생활이 우선", score: [3, 1, 0] },
+      { icon: "🌐", main: "다양한 프로젝트와 사람을 경험하며 폭넓게 성장한다", sub: "경험의 다양성이 가장 중요", score: [0, 3, 0] },
+      { icon: "🚀", main: "내가 만든 서비스나 프로젝트가 세상에 나와 있다", sub: "내 손으로 만든 결과물이 남아있는 것이 중요", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "과제나 포트폴리오 작업을 할 때,\n나는 이것에 가장 많은 시간을 쓴다.",
+    desc: "실제 작업 습관을 솔직하게 떠올려보세요.",
+    choices: [
+      { icon: "🎨", main: "색감, 레이아웃, 타이포 등 비주얼 퀄리티", sub: "보기에 완성도 높은 결과물이 먼저", score: [3, 0, 0] },
+      { icon: "📖", main: "왜 이렇게 결정했는지 설명하는 스토리 구성", sub: "내 생각의 흐름이 읽히는 구성이 먼저", score: [0, 3, 0] },
+      { icon: "🔄", main: "실제로 써보게 하고 반응을 보며 개선하는 과정", sub: "테스트하고 고치는 과정 기록이 먼저", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "팀 작업 중 가장 힘들고\n스트레스받는 순간을 고른다면?",
+    desc: "경험했던 팀 작업 중 가장 불편했던 기억을 떠올려보세요.",
+    choices: [
+      { icon: "😤", main: "내 아이디어가 묻히고 다수결로 방향이 정해질 때", sub: "내 생각이 반영되지 않는 상황", score: [0, 1, 3] },
+      { icon: "🌀", main: "갑자기 방향이 바뀌어 내가 한 작업이 다 엎어질 때", sub: "예측 불가능한 변화에 대응해야 하는 상황", score: [1, 0, 3] },
+      { icon: "⏳", main: "회의가 길어지고 결론이 안 나서 진행이 막힐 때", sub: "비효율적인 논의가 반복되는 상황", score: [1, 0, 1] },
+    ]
+  },
+  {
+    q: "새로운 동아리나 팀에\n처음 합류했을 때, 나는?",
+    desc: "새 그룹에 들어갔던 경험을 떠올려보세요.",
+    choices: [
+      { icon: "👁️", main: "분위기를 먼저 파악하고 조용히 자리를 잡는다", sub: "흐름을 읽은 다음 움직이는 편", score: [3, 1, 0] },
+      { icon: "🙋", main: "먼저 말 걸고 빠르게 친해지려고 한다", sub: "일단 관계부터 만들고 보는 편", score: [0, 3, 1] },
+      { icon: "❓", main: "모르는 게 생기면 그 자리에서 바로 물어본다", sub: "궁금한 걸 참는 게 더 불편한 편", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "크리틱이나 발표에서\n내 디자인이 비판을 받았을 때?",
+    desc: "교수님이나 동료에게 피드백을 받은 상황을 떠올려보세요.",
+    choices: [
+      { icon: "🤫", main: "누가 한 말인지 맥락을 파악하고 어떻게 받아들일지 정한다", sub: "상황에 따라 유연하게 대응하는 편", score: [3, 1, 0] },
+      { icon: "🤔", main: "상대방이 왜 그렇게 느꼈는지 이해하려고 한다", sub: "상대 입장에서 생각해보고 수용하는 편", score: [1, 3, 0] },
+      { icon: "⚙️", main: "그 피드백이 논리적으로 맞는 말인지 따져본다", sub: "납득이 돼야 수정하는 편", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "방학에 개인 프로젝트를\n시작한다면 나는 이렇게 할 것 같다.",
+    desc: "가장 솔직한 내 행동 패턴을 골라주세요.",
+    choices: [
+      { icon: "📐", main: "기획 문서와 디자인 방향을 먼저 꼼꼼히 잡는다", sub: "준비가 된 뒤에 실행하는 스타일", score: [3, 1, 0] },
+      { icon: "👥", main: "같이 할 사람을 먼저 모아 역할을 나누고 시작한다", sub: "혼자보다 함께하는 구조를 먼저 만드는 스타일", score: [0, 3, 0] },
+      { icon: "🏃", main: "일단 대충이라도 빠르게 만들어서 주변에 써보게 한다", sub: "완성보다 반응을 먼저 보는 스타일", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "수업이 끝난 저녁,\n나는 주로 어떻게 보내는가?",
+    desc: "평소 내 하루 패턴을 솔직하게 떠올려보세요.",
+    choices: [
+      { icon: "🏠", main: "친구 만나거나 집에서 쉰다. 쉬어야 다음 날 또 한다", sub: "충전 시간이 충분해야 움직이는 편", score: [3, 0, 0] },
+      { icon: "🎬", main: "전시·영화·유튜브 등 여러 콘텐츠를 찾아본다", sub: "다양한 자극에서 아이디어를 얻는 편", score: [0, 3, 0] },
+      { icon: "💻", main: "개인 작업이나 공부를 이어간다. 뭔가 안 하면 불안하다", sub: "쉬는 것보다 뭔가 하고 있어야 편한 편", score: [0, 0, 3] },
+    ]
+  },
+  {
+    q: "졸업 전까지 내가 꼭\n만들어놓고 싶은 것은?",
+    desc: "지금 내가 가장 원하는 것을 골라주세요.",
+    choices: [
+      { icon: "🏅", main: "이름 있는 회사의 인턴·채용 전형을 통과한 경험", sub: "검증된 커리어 경로를 확보하고 싶다", score: [3, 0, 0] },
+      { icon: "🗂️", main: "다양한 협업 프로젝트 경험과 사람들과의 네트워크", sub: "폭넓은 경험과 인맥을 쌓고 싶다", score: [0, 3, 0] },
+      { icon: "📱", main: "실제 유저가 쓰는 서비스를 내 손으로 만들어 본 경험", sub: "진짜 내 것이라 말할 수 있는 결과물을 갖고 싶다", score: [0, 0, 3] },
+    ]
+  },
+];
+
+const results = {
+  it: {
+    emoji: "🏢",
+    type: "IT·제조 대기업형",
+    name: "안정의 설계자",
+    tagline: "격식과 완성도로 임원을 설득하고,\n높은 보상과 안정적인 삶을 추구하는 당신.\n삼성 같은 대기업이 최고의 무대입니다.",
+    color: "#3b82f6",
+    insights: [
+      "비주얼 완성도와 브랜딩에 강점이 있다면 대기업에서 독보적인 가치를 만들 수 있어요.",
+      "조직의 역학관계를 빠르게 읽고 적응하는 능력이 있다면 고속 승진이 가능합니다.",
+      "안정과 보상을 중요시하는 가치관은 대기업 문화와 잘 맞습니다."
+    ],
+    watch: [
+      "주도적으로 무언가를 해보고 싶은 욕구가 강하다면 대기업에서 답답함을 느낄 수 있어요.",
+      "SDM(삼성디자인멤버십)이나 에이전시 경험이 없다면 먼저 그 경로를 확보하는 것이 현실적입니다."
+    ]
+  },
+  culture: {
+    emoji: "🎬",
+    type: "문화콘텐츠 대기업형",
+    name: "연결의 코디네이터",
+    tagline: "다양한 사람과 협업하며 과정을 설계하고,\n콘텐츠 산업의 넓은 스펙트럼을 즐기는 당신.\nCJ·CGV 같은 문화콘텐츠 기업이 무대입니다.",
+    color: "#ec4899",
+    insights: [
+      "협업과 소통을 즐긴다면 다양한 유관 부서와 일하는 콘텐츠 기업이 천직입니다.",
+      "기획 의도와 사고 과정을 잘 설명할 수 있는 포트폴리오 구성이 강력한 무기가 됩니다.",
+      "돌발 상황에 유연하게 대응하는 페이스 조절 능력이 있다면 장기적으로 살아남을 수 있어요."
+    ],
+    watch: [
+      "의사결정이 느리고 방향이 자주 바뀌는 환경에 스트레스를 받는다면 체력을 비축해두세요.",
+      "개인 작업을 선호하는 성향이 강하다면 협업 비중이 높은 콘텐츠 업계가 힘들 수 있어요."
+    ]
+  },
+  startup: {
+    emoji: "🚀",
+    type: "플랫폼 스타트업형",
+    name: "야생의 제너럴리스트",
+    tagline: "직접 론칭하고, 실패하고, 배우고, 다시 달리는 당신.\n논리와 적극성으로 프로젝트를 리딩하는\n스타트업이 최고의 성장 무대입니다.",
+    color: "#22c55e",
+    insights: [
+      "실제 서비스를 굴려본 경험이 있다면 오늘의집 같은 스타트업에서 즉시 전력이 됩니다.",
+      "비판적 사고와 문제 정의 능력이 뛰어나다면 스타트업 특유의 논리 기반 문화에 잘 맞습니다.",
+      "포트폴리오를 외부에 자유롭게 공개할 수 있는 환경이 이직 시 강력한 무기가 됩니다."
+    ],
+    watch: [
+      "초봉이 대기업보다 낮으므로, 연봉보다 커리어 자산 축적을 우선시하는 가치관이 필요합니다.",
+      "리더 또는 대표의 성향에 회사 분위기가 크게 좌우되므로, 합류 전 충분히 파악하세요."
+    ]
+  }
+};
+
+let scores = { it: 0, culture: 0, startup: 0 };
+let current = 0;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('step-label').textContent = `질문 ${current + 1} / ${questions.length}`;
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-desc').textContent = q.desc;
+  document.getElementById('progress').style.width = `${((current + 1) / questions.length) * 100}%`;
+
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `
+      <div class="choice-icon">${c.icon}</div>
+      <div class="choice-text">
+        <div class="choice-main">${c.main}</div>
+        <div class="choice-sub">${c.sub}</div>
+      </div>`;
+    btn.addEventListener('click', () => selectChoice(c.score));
+    choicesEl.appendChild(btn);
+  });
+}
+
+function selectChoice(score) {
+  scores.it += score[0];
+  scores.culture += score[1];
+  scores.startup += score[2];
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-wrap').style.display = 'none';
+  document.getElementById('result-wrap').style.display = 'block';
+
+  const total = scores.it + scores.culture + scores.startup || 1;
+  const pct = {
+    it: Math.round((scores.it / total) * 100),
+    culture: Math.round((scores.culture / total) * 100),
+    startup: Math.round((scores.startup / total) * 100)
+  };
+
+  const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = results[winner];
+
+  document.getElementById('r-emoji').textContent = r.emoji;
+  document.getElementById('r-type').textContent = r.type;
+  document.getElementById('r-name').textContent = r.name;
+  document.getElementById('r-tagline').textContent = r.tagline;
+
+  document.getElementById('r-scores').innerHTML = `
+    <div class="score-row">
+      <div class="score-label" style="font-size:11px;">IT 대기업</div>
+      <div class="score-track"><div class="score-fill score-fill-it" style="width:${pct.it}%"></div></div>
+      <div class="score-num">${pct.it}%</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label" style="font-size:11px;">문화콘텐츠</div>
+      <div class="score-track"><div class="score-fill score-fill-culture" style="width:${pct.culture}%"></div></div>
+      <div class="score-num">${pct.culture}%</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label" style="font-size:11px;">스타트업</div>
+      <div class="score-track"><div class="score-fill score-fill-startup" style="width:${pct.startup}%"></div></div>
+      <div class="score-num">${pct.startup}%</div>
+    </div>`;
+
+  const insightsEl = document.getElementById('r-insights');
+  insightsEl.innerHTML = r.insights.map(t => `
+    <div class="insight-item">
+      <div class="insight-dot" style="background:${r.color}"></div>
+      <div class="insight-text">${t}</div>
+    </div>`).join('');
+
+  const watchEl = document.getElementById('r-watch');
+  watchEl.innerHTML = r.watch.map(t => `
+    <div class="insight-item">
+      <div class="insight-dot" style="background:#f59e0b"></div>
+      <div class="insight-text">${t}</div>
+    </div>`).join('');
+}
+
+function resetQuiz() {
+  scores = { it: 0, culture: 0, startup: 0 };
+  current = 0;
+  document.getElementById('quiz-wrap').style.display = 'block';
+  document.getElementById('result-wrap').style.display = 'none';
+  renderQuestion();
+}
+
+// ════════════════════════════════
+// Detail Sub-tab Switch
+// ════════════════════════════════
+function switchDetailTab(btn, panelId) {
+  const activeClasses = ['active-it', 'active-culture', 'active-startup'];
+  document.querySelectorAll('.detail-subtab-btn').forEach(b => {
+    b.classList.remove(...activeClasses);
+  });
+  document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('active'));
+
+  const classMap = { it: 'active-it', culture: 'active-culture', startup: 'active-startup' };
+  btn.classList.add(classMap[panelId]);
+  document.getElementById('panel-' + panelId).classList.add('active');
+
+  document.getElementById('tab-detail').scrollTo({ top: 0 });
+}
+
+// ════════════════════════════════
+// Tab Switch
+// ════════════════════════════════
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ════════════════════════════════
+// Init
+// ════════════════════════════════
+renderQuestion();
+</script>
+</body>
+</html>
