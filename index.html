@@ -17,8 +17,8 @@
       --border: #e5e5e5;
       --tag-it: #dbeafe;
       --tag-it-text: #1d4ed8;
-      --tag-culture: #fce7f3;
-      --tag-culture-text: #be185d;
+      --tag-culture: #fef3c7;
+      --tag-culture-text: #92400e;
       --tag-startup: #dcfce7;
       --tag-startup-text: #15803d;
       --radius: 16px;
@@ -147,7 +147,7 @@
     .score-track { flex: 1; height: 8px; background: var(--bg); border-radius: 8px; overflow: hidden; }
     .score-fill { height: 100%; border-radius: 8px; transition: width 0.8s ease 0.2s; }
     .score-fill-it { background: #3b82f6; }
-    .score-fill-culture { background: #ec4899; }
+    .score-fill-culture { background: #f59e0b; }
     .score-fill-startup { background: #22c55e; }
     .score-num { font-size: 12px; font-weight: 700; width: 28px; color: var(--primary); }
 
@@ -239,7 +239,7 @@
       cursor: pointer; transition: all 0.18s; white-space: nowrap;
     }
     .detail-subtab-btn.active-it   { background: rgba(59,130,246,0.18); color: #1d4ed8; border-color: rgba(59,130,246,0.45); }
-    .detail-subtab-btn.active-culture { background: rgba(236,72,153,0.18); color: #be185d; border-color: rgba(236,72,153,0.45); }
+    .detail-subtab-btn.active-culture { background: rgba(245,158,11,0.18); color: #92400e; border-color: rgba(245,158,11,0.5); }
     .detail-subtab-btn.active-startup { background: rgba(34,197,94,0.18); color: #15803d; border-color: rgba(34,197,94,0.45); }
     .detail-panel { display: none; }
     .detail-panel.active { display: block; }
@@ -250,18 +250,18 @@
       border-radius: var(--radius); padding: 22px 20px; margin-bottom: 12px;
     }
     .insight-card-it { background: rgba(59,130,246,0.13); }
-    .insight-card-culture { background: rgba(236,72,153,0.13); }
+    .insight-card-culture { background: rgba(245,158,11,0.13); }
     .insight-card-startup { background: rgba(34,197,94,0.13); }
     .insight-card-it .ic-label,
     .insight-card-it .ic-points li::before { color: #1d4ed8; }
     .insight-card-culture .ic-label,
-    .insight-card-culture .ic-points li::before { color: #be185d; }
+    .insight-card-culture .ic-points li::before { color: #d97706; }
     .insight-card-startup .ic-label,
     .insight-card-startup .ic-points li::before { color: #15803d; }
     .insight-card-it .ic-title,
     .insight-card-it .ic-points li { color: #1e3a8a; }
     .insight-card-culture .ic-title,
-    .insight-card-culture .ic-points li { color: #831843; }
+    .insight-card-culture .ic-points li { color: #78350f; }
     .insight-card-startup .ic-title,
     .insight-card-startup .ic-points li { color: #14532d; }
     .ic-label { font-size: 11px; font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px; }
@@ -854,7 +854,7 @@ const results = {
     type: "문화콘텐츠 대기업형",
     name: "연결의 코디네이터",
     tagline: "다양한 사람과 협업하며 과정을 설계하고,\n콘텐츠 산업의 넓은 스펙트럼을 즐기는 당신.\nCJ·CGV 같은 문화콘텐츠 기업이 무대입니다.",
-    color: "#ec4899",
+    color: "#f59e0b",
     insights: [
       "협업과 소통을 즐긴다면 다양한 유관 부서와 일하는 콘텐츠 기업이 천직입니다.",
       "기획 의도와 사고 과정을 잘 설명할 수 있는 포트폴리오 구성이 강력한 무기가 됩니다.",
